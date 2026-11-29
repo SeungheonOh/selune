@@ -1,0 +1,6 @@
+// Pure MoonBit 1.0 RC1 host engine kernel (telemetry, settings, launch params & reset guard).
+
+import {
+  "moonbitlang/core/json",
+  "moonbitlang/core/math",
+}

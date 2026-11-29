@@ -1,0 +1,271 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/selunecraft/src/host_kernel"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const BASE_DRAG_SENSITIVITY : Double = 0.0032
+
+pub const BASE_LOOK_SENSITIVITY : Double = 0.0020
+
+pub const DEFAULT_FOV : Int32 = 72
+
+pub const DEFAULT_INVERT_Y : Bool = false
+
+pub const DEFAULT_RENDER_DISTANCE : Int32 = 96
+
+pub const DEFAULT_SEED : UInt64 = 42
+
+pub const DEFAULT_SENSITIVITY : Double = 1.0
+
+pub const DEFAULT_VOL_AMBIENCE : Int32 = 80
+
+pub const DEFAULT_VOL_MASTER : Int32 = 100
+
+pub const DEFAULT_VOL_MUSIC : Int32 = 75
+
+pub const DEFAULT_VOL_SFX : Int32 = 90
+
+pub const MAX_FOV : Int32 = 100
+
+pub const MAX_RENDER_DISTANCE : Int32 = 112
+
+pub const MAX_REPORTED_FPS : Int32 = 1000000
+
+pub const MAX_SENSITIVITY : Double = 2.5
+
+pub const MAX_VOLUME : Int32 = 100
+
+pub const MIN_FOV : Int32 = 60
+
+pub const MIN_RENDER_DISTANCE : Int32 = 48
+
+pub const MIN_SENSITIVITY : Double = 0.4
+
+pub const MIN_VOLUME : Int32 = 0
+
+pub const REGEN_SEED_MIN : UInt64 = 1000
+
+pub const REGEN_SEED_SPAN : UInt64 = 900000
+
+pub const RESET_CONFIRM_WINDOW_MS : Double = 2000.0
+
+pub const RING_SIZE : Int32 = 120
+
+pub const SETTINGS_STORAGE_KEY : String = "selunecraft-settings-v2"
+
+pub const SPARKLINE_DEFAULT_PAD : Double = 3.0
+
+pub const SPARKLINE_HEADROOM : Double = 1.25
+
+pub const SPARKLINE_MIN_PEAK_MS : Double = 2.0
+
+pub const SPRINT_FOV_BOOST : Double = 5.0
+
+pub const TELEMETRY_UI_INTERVAL_MS : Double = 100.0
+
+pub const TOD_DAY : Double = 0.25
+
+pub const TOD_NIGHT : Double = 0.75
+
+pub const TOD_TWILIGHT : Double = 0.50
+
+pub const TOTAL_CHUNKS : Int32 = 49
+
+pub const WORLD_VOXELS : Int32 = 602112
+
+pub fn compute_face_culling(Int32, Int32, Int32, Double?) -> FaceCullTelemetry
+
+pub fn compute_micro_bench(Int32, Array[Double], Array[Double], Array[Double], Int32) -> MicroBenchSummary
+
+pub fn compute_sparkline(RingStats, RingStats) -> SparklineFrame
+
+pub fn median_of(Array[Double]) -> Double
+
+pub fn next_regen_seed(UInt64, Double) -> UInt64
+
+pub fn parse_query_params(String) -> Array[(String, String)]
+
+pub fn query_get(Array[(String, String)], String) -> String?
+
+pub fn sparkline_point_xy(Int32, Int32, Double, Double, Double, Double) -> (Double, Double)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioGains {
+  master : Double
+  music : Double
+  ambience : Double
+  sfx : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FaceCullTelemetry {
+  naive_faces : Double
+  rendered_quads : Int32
+  live_cull_pct : Double
+  display_cull_pct : Double
+  used_cached_ratio : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub struct HostSettings {
+  sensitivity : Double
+  invert_y : Bool
+  fov : Int32
+  render_distance : Int32
+  vol_master : Int32
+  vol_music : Int32
+  vol_ambience : Int32
+  vol_sfx : Int32
+}
+pub fn HostSettings::audio_gains(Self) -> AudioGains
+pub fn HostSettings::clamped(Self) -> Self
+pub fn HostSettings::defaults() -> Self
+pub fn HostSettings::drag_sensitivity(Self) -> Double
+pub fn HostSettings::from_json(String) -> Self
+pub fn HostSettings::look_sensitivity(Self) -> Double
+pub fn HostSettings::new(sensitivity? : Double, invert_y? : Bool, fov? : Int32, render_distance? : Int32, vol_master? : Int32, vol_music? : Int32, vol_ambience? : Int32, vol_sfx? : Int32) -> Self
+pub fn HostSettings::target_fov(Self, Bool) -> Double
+pub fn HostSettings::to_json_string(Self) -> String
+pub fn HostSettings::try_from_json(String) -> Self?
+pub fn HostSettings::with_fov(Self, Int32) -> Self
+pub fn HostSettings::with_invert_y(Self, Bool) -> Self
+pub fn HostSettings::with_render_distance(Self, Int32) -> Self
+pub fn HostSettings::with_sensitivity(Self, Double) -> Self
+pub fn HostSettings::with_vol_ambience(Self, Int32) -> Self
+pub fn HostSettings::with_vol_master(Self, Int32) -> Self
+pub fn HostSettings::with_vol_music(Self, Int32) -> Self
+pub fn HostSettings::with_vol_sfx(Self, Int32) -> Self
+pub fn HostSettings::y_sign(Self) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LaunchConfig {
+  seed : UInt64
+  tod_override : Double?
+  game_mode : LaunchMode
+  difficulty : LaunchDifficulty
+  start_flying : Bool
+  open_bench : Bool
+  autostart : Bool
+}
+pub fn LaunchConfig::defaults() -> Self
+pub fn LaunchConfig::parse(String) -> Self
+pub fn LaunchConfig::seed_hi(Self) -> Int32
+pub fn LaunchConfig::seed_lo(Self) -> Int32
+pub fn LaunchConfig::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LaunchDifficulty {
+  Moonmeadow
+  Astral
+}
+pub fn LaunchDifficulty::to_int(Self) -> Int32
+pub fn LaunchDifficulty::to_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LaunchMode {
+  Survival
+  Creative
+}
+pub fn LaunchMode::to_int(Self) -> Int32
+pub fn LaunchMode::to_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MicroBenchSummary {
+  iterations : Int32
+  ray_ms : Double
+  step_ms : Double
+  mesh_ms : Double
+  raycasts_per_sec : Int32
+  steps_per_sec : Int32
+  chunks_per_sec_tenths : Int32
+  quads_per_sec : Int32
+  quads : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ResetDecision {
+  ArmConfirmation(Double)
+  Confirmed
+}
+pub fn ResetDecision::is_confirmed(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub struct ResetGuard {
+  window_ms : Double
+  // private fields
+}
+pub fn ResetGuard::cancel(Self) -> Unit
+pub fn ResetGuard::is_armed(Self, Double) -> Bool
+pub fn ResetGuard::new() -> Self
+pub fn ResetGuard::remaining_ms(Self, Double) -> Double
+pub fn ResetGuard::request(Self, Double, Bool) -> ResetDecision
+pub fn ResetGuard::with_window(Double) -> Self
+
+pub struct RingStats {
+  // private fields
+}
+pub fn RingStats::capacity(Self) -> Int32
+pub fn RingStats::clear(Self) -> Unit
+pub fn RingStats::fps(Self) -> Int32
+pub fn RingStats::fps_1pct_low(Self) -> Int32
+pub fn RingStats::is_empty(Self) -> Bool
+pub fn RingStats::last(Self) -> Double
+pub fn RingStats::len(Self) -> Int32
+pub fn RingStats::new() -> Self
+pub fn RingStats::ordered(Self) -> Array[Double]
+pub fn RingStats::ordered_at(Self, Int32) -> Double
+pub fn RingStats::ordered_into(Self, FixedArray[Double]) -> Int32
+pub fn RingStats::percentiles(Self) -> RingSummary
+pub fn RingStats::push(Self, Double) -> Unit
+pub fn RingStats::sparkline_normalized(Self, Double) -> Array[Double]
+pub fn RingStats::sparkline_normalized_into(Self, Double, FixedArray[Double]) -> Int32
+pub fn RingStats::sparkline_scale_ms(Self) -> Double
+pub fn RingStats::with_capacity(Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RingSummary {
+  p50 : Double
+  p95 : Double
+  p99 : Double
+  avg : Double
+  last : Double
+  min : Double
+  max : Double
+  fps : Int32
+  fps_1pct_low : Int32
+  count : Int32
+}
+pub fn RingSummary::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SparklineFrame {
+  scale_ms : Double
+  ready : Bool
+  primary_norm : Array[Double]
+  secondary_norm : Array[Double]
+}
+
+pub struct TelemetryHost {
+  raf : RingStats
+  cpu_frame : RingStats
+  step : RingStats
+  mesh_mbt : RingStats
+  mesh_parse : RingStats
+  mut cached_cull_ratio : Double?
+  mut last_ui_update_ms : Double?
+}
+pub fn TelemetryHost::face_culling(Self, Int32, Int32, Int32) -> FaceCullTelemetry
+pub fn TelemetryHost::new() -> Self
+pub fn TelemetryHost::record_cull_ratio(Self, Double) -> Unit
+pub fn TelemetryHost::should_refresh_ui(Self, Double, Bool) -> Bool
+pub fn TelemetryHost::sparkline(Self) -> SparklineFrame
+
+// Type aliases
+
+// Traits
