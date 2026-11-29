@@ -1,0 +1,442 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/selunecraft/src/ui_vm"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const BACKPACK_SLOT_COUNT : Int32 = 27
+
+pub const CHEST_SLOT_COUNT : Int32 = 27
+
+pub const DEFAULT_BURN_TOTAL_MS : Int32 = 15000
+
+pub const DEFAULT_DEATH_CAUSE : String = "You perished beneath the moonlit sky."
+
+pub const DEFAULT_SMELT_TOTAL_MS : Int32 = 10000
+
+pub const DIRTY_ALL : Int32 = 1023
+
+pub const DIRTY_CHEST : Int32 = 128
+
+pub const DIRTY_CURSOR : Int32 = 256
+
+pub const DIRTY_DEATH : Int32 = 512
+
+pub const DIRTY_FURNACE : Int32 = 64
+
+pub const DIRTY_HOTBAR : Int32 = 8
+
+pub const DIRTY_INVENTORY : Int32 = 32
+
+pub const DIRTY_LUNAR : Int32 = 2
+
+pub const DIRTY_MINING : Int32 = 4
+
+pub const DIRTY_NONE : Int32 = 0
+
+pub const DIRTY_SCREEN : Int32 = 16
+
+pub const DIRTY_VITALS : Int32 = 1
+
+pub const DURABILITY_COLOR_HIGH : String = "#38E8C6"
+
+pub const DURABILITY_COLOR_LOW : String = "#FF758F"
+
+pub const DURABILITY_COLOR_MID : String = "#FBBF24"
+
+pub const DURABILITY_HIGH_THRESHOLD : Double = 0.5
+
+pub const DURABILITY_MID_THRESHOLD : Double = 0.22
+
+pub const HAND_CRAFT_SLOTS : Int32 = 4
+
+pub const HOTBAR_ALL_SLOTS_MASK : Int32 = 511
+
+pub const HOTBAR_SLOT_COUNT : Int32 = 9
+
+pub const LUNAR_PHASE_COUNT : Int32 = 8
+
+pub const MAX_HEALTH : Int32 = 20
+
+pub const MAX_HUNGER : Int32 = 20
+
+pub const MAX_OXYGEN : Int32 = 10
+
+pub const PLAYER_SLOT_COUNT : Int32 = 36
+
+pub const TABLE_CRAFT_SLOTS : Int32 = 9
+
+pub const VITAL_ICON_COUNT : Int32 = 10
+
+pub fn bubble_svg(BubbleFill) -> String
+
+pub fn compute_chest(ChestInput) -> ChestVm
+
+pub fn compute_cursor(SlotInput?, ActiveScreen) -> CursorVm
+
+pub fn compute_death_screen(Bool, String) -> DeathScreenVm
+
+pub fn compute_durability_bar(Bool, Int32, Int32) -> DurabilityBarVm
+
+pub fn compute_furnace(FurnaceInput) -> FurnaceVm
+
+pub fn compute_hearts(Int32) -> Array[VitalFill]
+
+pub fn compute_hotbar(Array[SlotInput?], Int32, Bool) -> HotbarVm
+
+pub fn compute_hotbar_slot(Int32, SlotInput?, Bool, Bool) -> SlotVm
+
+pub fn compute_hunger(Int32) -> Array[VitalFill]
+
+pub fn compute_inventory_slot(Int32, SlotInput?) -> SlotVm
+
+pub fn compute_inventory_vm(Array[SlotInput?], Array[SlotInput?], SlotInput?, ActiveScreen) -> InventoryVm
+
+pub fn compute_lunar_phase(Int32, name_override? : String) -> LunarPhaseVm
+
+pub fn compute_mining_bar(MiningInput) -> MiningBarVm
+
+pub fn compute_oxygen(Int32) -> Array[BubbleFill]
+
+pub fn compute_view_model(UiFrameInput) -> UiViewModel
+
+pub fn compute_vitals(VitalsInput) -> VitalsVm
+
+pub fn diff_view_models(UiViewModel?, UiViewModel) -> UiDirtyFlags
+
+pub fn durability_color(Double) -> String
+
+pub fn durability_ratio(Int32, Int32) -> Double
+
+pub fn durability_tier(Double) -> DurabilityTier
+
+pub fn format_fixed1(Double) -> String
+
+pub fn heart_svg(VitalFill) -> String
+
+pub fn hunger_svg(VitalFill) -> String
+
+pub fn lunar_phase_name(Int32) -> String
+
+pub fn lunar_phase_svg(Int32) -> String
+
+pub fn normalize_lunar_phase(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ActiveScreen {
+  None
+  Inventory
+  Crafting
+  Furnace
+  Chest
+}
+pub fn ActiveScreen::from_name(String) -> Self
+pub fn ActiveScreen::to_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BubbleFill {
+  Empty
+  Full
+}
+pub fn BubbleFill::to_int(Self) -> Int32
+pub fn BubbleFill::to_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ChestInput {
+  pos_x : Int32
+  pos_y : Int32
+  pos_z : Int32
+  slots : Array[SlotInput?]
+}
+pub fn ChestInput::empty(pos_x? : Int32, pos_y? : Int32, pos_z? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ChestVm {
+  pos_x : Int32
+  pos_y : Int32
+  pos_z : Int32
+  pos_label : String
+  slots : Array[SlotVm]
+}
+pub fn ChestVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CursorVm {
+  visible : Bool
+  slot : SlotVm
+  count_label : String
+}
+pub fn CursorVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DeathScreenVm {
+  visible : Bool
+  cause : String
+}
+pub fn DeathScreenVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DurabilityBarVm {
+  visible : Bool
+  ratio : Double
+  percent_int : Int32
+  width_css : String
+  tier : DurabilityTier
+  color : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DurabilityTier {
+  High
+  Medium
+  Low
+}
+pub fn DurabilityTier::color(Self) -> String
+pub fn DurabilityTier::to_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FurnaceInput {
+  pos_x : Int32
+  pos_y : Int32
+  pos_z : Int32
+  input_slot : SlotInput?
+  fuel_slot : SlotInput?
+  output_slot : SlotInput?
+  burn_left_ms : Int32
+  burn_total_ms : Int32
+  progress_ms : Int32
+  smelt_total_ms : Int32
+  state_name : String
+}
+pub fn FurnaceInput::idle(pos_x? : Int32, pos_y? : Int32, pos_z? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FurnaceVm {
+  pos_x : Int32
+  pos_y : Int32
+  pos_z : Int32
+  input : SlotVm
+  fuel : SlotVm
+  output : SlotVm
+  is_burning : Bool
+  status_label : String
+  burn_left_ms : Int32
+  burn_total_ms : Int32
+  burn_percent : Double
+  burn_height_css : String
+  burn_seconds_label : String
+  progress_ms : Int32
+  smelt_total_ms : Int32
+  smelt_percent : Double
+  smelt_percent_int : Int32
+  smelt_width_css : String
+  smelt_label : String
+}
+pub fn FurnaceVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HotbarVm {
+  selected : Int32
+  is_creative : Bool
+  slots : Array[SlotVm]
+  active_label : String
+}
+pub fn HotbarVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InventoryVm {
+  backpack : Array[SlotVm]
+  hotbar : Array[SlotVm]
+  craft_grid : Array[SlotVm]
+  craft_grid_size : Int32
+  craft_preview : SlotVm
+  craft_ready : Bool
+}
+pub fn InventoryVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LunarPhaseVm {
+  index : Int32
+  name : String
+  slug : String
+  illumination : Double
+  is_full : Bool
+  is_new : Bool
+  is_waxing : Bool
+  is_waning : Bool
+  disc_fill : String
+  stroke_color : String
+  stroke_width : String
+  overlay_path : String
+  overlay_fill : String
+}
+pub fn LunarPhaseVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MiningBarVm {
+  visible : Bool
+  percent : Double
+  percent_int : Int32
+  width_css : String
+  crack_stage : Int32
+}
+pub fn MiningBarVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MiningInput {
+  active : Bool
+  elapsed_ms : Int32
+  required_ms : Int32
+  break_stage : Int32
+}
+pub fn MiningInput::idle() -> Self
+pub fn MiningInput::new(active? : Bool, elapsed_ms? : Int32, required_ms? : Int32, break_stage? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SlotInput {
+  id : String
+  name : String
+  count : Int32
+  durability : Int32
+  max_durability : Int32
+  tile : Int32
+  block_id : Int32
+  is_tool : Bool
+  is_food : Bool
+}
+pub fn SlotInput::new(String, name? : String, count? : Int32, durability? : Int32, max_durability? : Int32, tile? : Int32, block_id? : Int32, is_tool? : Bool, is_food? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SlotVm {
+  index : Int32
+  occupied : Bool
+  selected : Bool
+  slot_num_label : String
+  id : String
+  display_name : String
+  count : Int32
+  show_count : Bool
+  count_label : String
+  tile : Int32
+  block_id : Int32
+  is_tool : Bool
+  is_food : Bool
+  durability : Int32
+  max_durability : Int32
+  durability_bar : DurabilityBarVm
+  tooltip : String
+}
+pub fn SlotVm::to_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UiDirtyFlags {
+  mask : Int32
+  vitals : Bool
+  lunar : Bool
+  mining : Bool
+  hotbar : Bool
+  hotbar_slots_mask : Int32
+  hotbar_label : Bool
+  screen : Bool
+  inventory : Bool
+  furnace : Bool
+  chest : Bool
+  cursor : Bool
+  death : Bool
+}
+pub fn UiDirtyFlags::any(Self) -> Bool
+pub fn UiDirtyFlags::is_clean(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UiFrameInput {
+  vitals : VitalsInput
+  lunar_phase : Int32
+  lunar_name_override : String
+  mining : MiningInput
+  slots : Array[SlotInput?]
+  selected_slot : Int32
+  active_screen : ActiveScreen
+  craft_grid : Array[SlotInput?]
+  craft_preview : SlotInput?
+  cursor : SlotInput?
+  furnace : FurnaceInput?
+  chest : ChestInput?
+  dead : Bool
+  death_cause : String
+}
+pub fn UiFrameInput::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UiPatch {
+  revision : Int32
+  dirty : UiDirtyFlags
+  vm : UiViewModel
+}
+pub fn UiPatch::to_patch_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UiViewModel {
+  vitals : VitalsVm
+  lunar : LunarPhaseVm
+  mining : MiningBarVm
+  hotbar : HotbarVm
+  active_screen : ActiveScreen
+  inventory : InventoryVm
+  furnace : FurnaceVm?
+  chest : ChestVm?
+  cursor : CursorVm
+  death : DeathScreenVm
+}
+pub fn UiViewModel::to_json(Self) -> String
+
+pub(all) struct UiVmEngine {
+  mut prev : UiViewModel?
+  mut revision : Int32
+}
+pub fn UiVmEngine::current(Self) -> UiViewModel?
+pub fn UiVmEngine::new() -> Self
+pub fn UiVmEngine::reset(Self) -> Unit
+pub fn UiVmEngine::update(Self, UiFrameInput) -> UiPatch
+pub fn UiVmEngine::update_patch_json(Self, UiFrameInput) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum VitalFill {
+  Empty
+  Half
+  Full
+}
+pub fn VitalFill::to_int(Self) -> Int32
+pub fn VitalFill::to_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VitalsInput {
+  health : Int32
+  hunger : Int32
+  oxygen : Int32
+  eye_in_water : Bool
+  is_creative : Bool
+}
+pub fn VitalsInput::from_doubles(Double, Double, Double, Bool, Bool) -> Self
+pub fn VitalsInput::new(health? : Int32, hunger? : Int32, oxygen? : Int32, eye_in_water? : Bool, is_creative? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VitalsVm {
+  visible : Bool
+  health : Int32
+  hunger : Int32
+  oxygen : Int32
+  show_oxygen : Bool
+  hearts : Array[VitalFill]
+  hunger_icons : Array[VitalFill]
+  oxygen_icons : Array[BubbleFill]
+}
+pub fn VitalsVm::to_json(Self) -> String
+
+// Type aliases
+
+// Traits

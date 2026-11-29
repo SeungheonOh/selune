@@ -1,0 +1,9 @@
+// Pure MoonBit 1.0 RC1 UI view-model, formatting & dirty-flag diff engine.
+
+import {
+  "moonbitlang/core/math",
+}
+
+import {
+  "moonbitlang/core/json",
+} for "wbtest"
