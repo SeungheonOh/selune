@@ -1,0 +1,167 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "hoskinson/selunecraft/src/render_math"
+
+// Values
+pub const BASE_DRAG_SENSITIVITY : Double = 0.0032
+
+pub const BASE_LOOK_SENSITIVITY : Double = 0.0020
+
+pub const BOB_AMP_X : Double = 0.022
+
+pub const BOB_AMP_Y : Double = 0.042
+
+pub const BOB_BLEND_RATE : Double = 10.0
+
+pub const BOB_MAX_HSPEED : Double = 9.5
+
+pub const BOB_PHASE_SCALE : Double = 1.95
+
+pub const BOB_SPEED_THRESHOLD : Double = 0.4
+
+pub const DEFAULT_FAR : Double = 220.0
+
+pub const DEFAULT_FOV_DEG : Double = 72.0
+
+pub const DEFAULT_NEAR : Double = 0.08
+
+pub const DEFAULT_PITCH : Double = -0.15
+
+pub const DEFAULT_YAW : Double = 0.0
+
+pub const FOV_BLEND_RATE : Double = 10.0
+
+pub const LANDING_DIP_DECAY_RATE : Double = 14.0
+
+pub const LANDING_DIP_EPS : Double = 0.0005
+
+pub const LANDING_DIP_MAX : Double = -0.16
+
+pub const LANDING_DIP_MAX_SPEED : Double = 8.0
+
+pub const LANDING_DIP_SCALE : Double = -0.025
+
+pub const LANDING_TRIGGER_VY : Double = -2.2
+
+pub const LOOK_SMOOTH_RATE : Double = 48.0
+
+pub const LOOK_SNAP_EPS : Double = 1.0e-5
+
+pub const MAX_LOCKED_DELTA_PX : Double = 450.0
+
+pub const MAX_PITCH : Double = 1.54
+
+pub const POINTER_LOCK_GRACE_MS : Double = 80.0
+
+pub const POINTER_LOCK_SPIKE_PX : Double = 180.0
+
+pub const SPRINT_FOV_BOOST : Double = 5.0
+
+pub const SPRINT_FOV_SPEED_THRESHOLD : Double = 1.0
+
+pub fn aabb_visible(Frustum, Double, Double, Double, Double, Double, Double) -> Bool
+
+pub fn chunk_visible(Frustum, Int32, Int32, Double, Double) -> Bool
+
+pub fn clamp_pitch(Double) -> Double
+
+pub fn deg_to_rad(Double) -> Double
+
+pub fn look_forward(Double, Double) -> (Double, Double, Double)
+
+pub fn look_right(Double) -> (Double, Double, Double)
+
+// Errors
+
+// Types and methods
+pub(all) struct CameraController {
+  mut yaw : Double
+  mut pitch : Double
+  mut target_yaw : Double
+  mut target_pitch : Double
+  mut base_fov_deg : Double
+  mut current_fov_deg : Double
+  mut bob_phase : Double
+  mut bob_blend : Double
+  mut bob_x : Double
+  mut bob_y : Double
+  mut landing_dip : Double
+  mut prev_on_ground : Bool
+  mut drop_next_locked_move : Bool
+  mut pointer_lock_grace_until_ms : Double
+}
+pub fn CameraController::add_look_radians(Self, Double, Double) -> Unit
+pub fn CameraController::apply_drag_delta(Self, Double, Double, Double, Bool) -> Bool
+pub fn CameraController::apply_locked_mouse_delta(Self, Double, Double, Double, Double, Bool) -> Bool
+pub fn CameraController::build_matrices(Self, Double, Double, Double, Double, near? : Double, far? : Double) -> CameraMatrices
+pub fn CameraController::eye_position(Self, Double, Double, Double) -> (Double, Double, Double)
+pub fn CameraController::forward(Self) -> (Double, Double, Double)
+pub fn CameraController::new(yaw? : Double, pitch? : Double, base_fov_deg? : Double) -> Self
+pub fn CameraController::on_pointer_lock_acquired(Self, Double) -> Unit
+pub fn CameraController::on_pointer_lock_released(Self) -> Unit
+pub fn CameraController::right(Self) -> (Double, Double, Double)
+pub fn CameraController::set_angles(Self, Double, Double) -> Unit
+pub fn CameraController::set_base_fov(Self, Double) -> Unit
+pub fn CameraController::step(Self, Double, Bool, Bool, Bool, Bool, Bool, Double, Double) -> Unit
+pub fn CameraController::step_look(Self, Double) -> Unit
+pub fn CameraController::step_motion(Self, Double, Bool, Bool, Bool, Bool, Bool, Double, Double) -> Unit
+pub fn CameraController::trigger_landing_dip(Self, Double) -> Unit
+
+pub(all) struct CameraMatrices {
+  eye_x : Double
+  eye_y : Double
+  eye_z : Double
+  proj : Mat4
+  view : Mat4
+  view_proj : Mat4
+  inv_view_proj : Mat4
+  frustum : Frustum
+}
+
+pub(all) struct Frustum {
+  left : Plane
+  right : Plane
+  bottom : Plane
+  top : Plane
+  near : Plane
+  far : Plane
+  valid : Bool
+}
+pub fn Frustum::aabb_visible(Self, Double, Double, Double, Double, Double, Double) -> Bool
+pub fn Frustum::from_view_proj(Mat4) -> Self
+pub fn Frustum::planes(Self) -> FixedArray[Plane]
+pub fn Frustum::point_visible(Self, Double, Double, Double) -> Bool
+pub fn Frustum::sphere_visible(Self, Double, Double, Double, Double) -> Bool
+
+pub struct Mat4 {
+  m : FixedArray[Double]
+}
+pub fn Mat4::at(Self, Int32, Int32) -> Double
+pub fn Mat4::from_raw(FixedArray[Double]) -> Self
+pub fn Mat4::get(Self, Int32) -> Double
+pub fn Mat4::identity() -> Self
+pub fn Mat4::invert(Self) -> Self
+pub fn Mat4::is_finite(Self) -> Bool
+pub fn Mat4::look_at(Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Self
+pub fn Mat4::look_at_fps(Double, Double, Double, Double, Double) -> Self
+pub fn Mat4::mul(Self, Self) -> Self
+pub fn Mat4::pack_f32(Self) -> FixedArray[Float]
+pub fn Mat4::pack_f32_into(Self, FixedArray[Float], Int32) -> Unit
+pub fn Mat4::perspective(Double, Double, Double, Double) -> Self
+pub fn Mat4::project_point(Self, Double, Double, Double) -> (Double, Double, Double, Double)
+pub fn Mat4::transform_vec4(Self, Double, Double, Double, Double) -> (Double, Double, Double, Double)
+pub fn Mat4::translation(Double, Double, Double) -> Self
+pub fn Mat4::trs(Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Self
+pub fn Mat4::try_invert(Self) -> Self?
+pub fn Mat4::zero() -> Self
+
+pub(all) struct Plane {
+  a : Double
+  b : Double
+  c : Double
+  d : Double
+}
+pub fn Plane::signed_distance(Self, Double, Double, Double) -> Double
+
+// Type aliases
+
+// Traits
