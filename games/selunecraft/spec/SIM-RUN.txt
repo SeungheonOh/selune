@@ -18,3 +18,23 @@ unclamped_damage inv_chest_conserved: [ok] No violation found (55498ms at 360 tr
 unclamped_damage inv_furnace_bounded: [ok] No violation found (52462ms at 381 traces/second).
 unclamped_damage inv_capacity: [ok] No violation found (59169ms at 338 traces/second).
 unclamped_damage inv_all: [violation] Found an issue (49ms at 20 traces/second).
+
+quint 0.35.0 sanctuary_and_ost seed=7 max-steps=40 max-samples=2000 2026-11-29T05:09:22Z
+sha256 sanctuary_and_ost=072285a7b854078b6184a4a284d792d264f859336c5b2856d4557994a08f57c2
+sha256 sanctuary_and_ost.ir=3adde70e43325d3a1e92aaa508b9695548fee67bc80088be5ede478ad774c9ff
+base inv_sanctuary_ost_all: [ok] No violation found (10754ms at 186 traces/second).
+base observe wit_sanctuary_and_ost_active: [observed] Observed wit_sanctuary_and_ost_active, which stopped the run (142ms at 113 traces/second).
+sha256 unwarded_shrine=24263b231478ea114e2cd50a97a5de139c2315f3380daa83f5faf5c98db2305d
+unwarded_shrine inv_daytime_spawn: [ok] No violation found (9194ms at 218 traces/second).
+unwarded_shrine inv_starter_sword: [ok] No violation found (9179ms at 218 traces/second).
+unwarded_shrine inv_shrine_sanctuary: [violation] Found an issue (68ms at 118 traces/second).
+unwarded_shrine inv_ost_valid_track: [ok] No violation found (9152ms at 219 traces/second).
+unwarded_shrine inv_ost_hysteresis: [ok] No violation found (9051ms at 221 traces/second).
+unwarded_shrine inv_sanctuary_ost_all: [violation] Found an issue (73ms at 110 traces/second).
+sha256 unbuffered_ost_switch=fa92688af86df51a0857adca739beea3cd2de6507fb82c178139863a07733011
+unbuffered_ost_switch inv_daytime_spawn: [ok] No violation found (9200ms at 217 traces/second).
+unbuffered_ost_switch inv_starter_sword: [ok] No violation found (9199ms at 217 traces/second).
+unbuffered_ost_switch inv_shrine_sanctuary: [ok] No violation found (9287ms at 215 traces/second).
+unbuffered_ost_switch inv_ost_valid_track: [ok] No violation found (9303ms at 215 traces/second).
+unbuffered_ost_switch inv_ost_hysteresis: [violation] Found an issue (12ms at 83 traces/second).
+unbuffered_ost_switch inv_sanctuary_ost_all: [violation] Found an issue (17ms at 59 traces/second).

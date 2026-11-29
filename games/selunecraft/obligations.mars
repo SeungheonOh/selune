@@ -36,6 +36,27 @@ quint Survival:
   conjunction inv_all = inv_items_conserved, inv_vitals_bounded, inv_durability_monotone, inv_chest_conserved, inv_furnace_bounded, inv_capacity
 end
 
+quint SanctuaryAndOST:
+  file "spec/sanctuary_and_ost.qnt" sha256 "072285a7b854078b6184a4a284d792d264f859336c5b2856d4557994a08f57c2"
+  main sanctuary_and_ost
+  version "0.35.0"
+  checks inv_daytime_spawn, inv_starter_sword, inv_shrine_sanctuary, inv_ost_valid_track, inv_ost_hysteresis, inv_sanctuary_ost_all
+  ir "spec/sanctuary_and_ost.ir.json" sha256 "3adde70e43325d3a1e92aaa508b9695548fee67bc80088be5ede478ad774c9ff"
+  witness wit_sanctuary_and_ost_active
+  mode simulation
+  bounds { max-steps = 40, max-samples = 2000, seed = 7 }
+  note "Random simulation reaches wit_sanctuary_and_ost_active; deterministic runs exercise daytime spawn, starter sword restore, 18-block shrine exclusion and 10-track OST hysteresis."
+  mutant "Unwarded shrine spawn" file "spec/mutants/unwarded_shrine.qnt" sha256 "24263b231478ea114e2cd50a97a5de139c2315f3380daa83f5faf5c98db2305d" expect violates inv_shrine_sanctuary, inv_sanctuary_ost_all
+  mutant "Unbuffered OST switch" file "spec/mutants/unbuffered_ost_switch.qnt" sha256 "fa92688af86df51a0857adca739beea3cd2de6507fb82c178139863a07733011" expect violates inv_ost_hysteresis, inv_sanctuary_ost_all
+  models inv_daytime_spawn DaytimeSpawn
+  models inv_starter_sword SurvivalStarterSword
+  models inv_shrine_sanctuary ShrineSanctuaryExclusion
+  models inv_ost_valid_track OstTrackValidity
+  models inv_ost_hysteresis OstAdaptiveHysteresis
+  models inv_sanctuary_ost_all SanctuaryAndOstSafety
+  conjunction inv_sanctuary_ost_all = inv_daytime_spawn, inv_starter_sword, inv_shrine_sanctuary, inv_ost_valid_track, inv_ost_hysteresis
+end
+
 -- Level 2: Veil 2.0 and Lean 4.35.0 inductive proofs of the model invariants.
 -- No proof file exists yet, so each row is open.
 
@@ -109,6 +130,68 @@ requirement CombinedSafety:
   role gap
   owner "SeluneCraft v2 formal lane"
   THE `inv_all` SHALL PROVE "In every reachable state of survival_crafting, all six survival invariants hold together."
+  covers "3f5b8e94-2a06-4c7d-8b31-9e4f0a6d5c36" digest "sha256-ears-utf8-v1:eeb5f1353a1189c5c0434567c74220838af8d960142b6a8a85d7a881c5db176c"
+end
+
+requirement DaytimeSpawn:
+  status open
+  scope model
+  priority MUST
+  role gap
+  owner "SeluneCraft v2 formal lane"
+  THE `inv_daytime_spawn` SHALL PROVE "In every reachable state of sanctuary_and_ost, initial_tod stays strictly below 0.5 (daytime spawn) and current tod remains normalized in [0, 1)."
+  covers "6e9d3b17-8f42-4a5c-b2e6-0d7c1a9f3b93" digest "sha256-ears-utf8-v1:b9d6ac470cd65d929e447be783efdeef1e84e4aaccff2fee952784cfc60c6dad"
+end
+
+requirement SurvivalStarterSword:
+  status open
+  scope model
+  priority MUST
+  role gap
+  owner "SeluneCraft v2 formal lane"
+  THE `inv_starter_sword` SHALL PROVE "In every reachable spawn or respawn state of sanctuary_and_ost in Survival mode, hotbar slot 0 holds MoonsteelSword."
+  covers "5d0f3c1e-8a47-4f2b-9c61-2e7b0a9d4f11" digest "sha256-ears-utf8-v1:7d0635b510750fcd926485f2d5315d234aa95d1840908b55d92f9f0f4891aaaf"
+  covers "0f6a2d9b-7e31-4c58-b9d4-8a2e5f1c7b04" digest "sha256-ears-utf8-v1:5036554e525a337e11110658a913ec6039edddd59244668dce1f0b5dd5bd9330"
+end
+
+requirement ShrineSanctuaryExclusion:
+  status open
+  scope model
+  priority MUST
+  role gap
+  owner "SeluneCraft v2 formal lane"
+  THE `inv_shrine_sanctuary` SHALL PROVE "In every reachable state of sanctuary_and_ost, no hostile mob exists within the 18-block Moonstone Shrine sanctuary radius and hostile count stays bounded."
+  covers "f2a8d5c4-3b61-4e97-a1d8-7c0e9b5f2d82" digest "sha256-ears-utf8-v1:df31716753cd52fc544d09870938a13a9bed707fb377df5c7791d102813f6e8a"
+  covers "0f6a2d9b-7e31-4c58-b9d4-8a2e5f1c7b04" digest "sha256-ears-utf8-v1:5036554e525a337e11110658a913ec6039edddd59244668dce1f0b5dd5bd9330"
+end
+
+requirement OstTrackValidity:
+  status open
+  scope model
+  priority MUST
+  role gap
+  owner "SeluneCraft v2 formal lane"
+  THE `inv_ost_valid_track` SHALL PROVE "In every reachable state of sanctuary_and_ost, the active track belongs to the 10-track Silk of Seven Stars OST album and any pending candidate is distinct with nonnegative dwell time."
+  covers "d07a5e62-9c38-4b1f-a4d9-8e6b3f0c2a25" digest "sha256-ears-utf8-v1:0837893c9135b53c055ce2383092cbc883299dd718c2c2415a113d65acb017f8"
+end
+
+requirement OstAdaptiveHysteresis:
+  status open
+  scope model
+  priority MUST
+  role gap
+  owner "SeluneCraft v2 formal lane"
+  THE `inv_ost_hysteresis` SHALL PROVE "In every reachable adaptive OST transition of sanctuary_and_ost that changes the active track, the new track was armed as pending on the prior step and satisfied the 1200 ms urgent or 3000 ms standard cooldown after the initial switch."
+  covers "d07a5e62-9c38-4b1f-a4d9-8e6b3f0c2a25" digest "sha256-ears-utf8-v1:0837893c9135b53c055ce2383092cbc883299dd718c2c2415a113d65acb017f8"
+end
+
+requirement SanctuaryAndOstSafety:
+  status open
+  scope model
+  priority MUST
+  role gap
+  owner "SeluneCraft v2 formal lane"
+  THE `inv_sanctuary_ost_all` SHALL PROVE "In every reachable state of sanctuary_and_ost, all five daytime-spawn, starter-sword, shrine-sanctuary and adaptive-OST invariants hold together."
   covers "3f5b8e94-2a06-4c7d-8b31-9e4f0a6d5c36" digest "sha256-ears-utf8-v1:eeb5f1353a1189c5c0434567c74220838af8d960142b6a8a85d7a881c5db176c"
 end
 
